@@ -30,7 +30,7 @@ internal sealed class CH_EndHeal_Patch : ModulePatch
         }
 
 #if DEBUG
-        CH_Plugin.CH_Logger.LogWarning($"Effect is: {effect.GetType()}, Item is: {__instance.IHealthEffect.Item.GetType()}]");
+        CH_Plugin.CH_Logger.LogWarning($"Effect is: {effect.GetType()}, Item is: {__instance._controller.Item.GetType()}]");
 #endif
         if (effect is not IMedEffect)
         {
@@ -41,7 +41,7 @@ internal sealed class CH_EndHeal_Patch : ModulePatch
         }
 
 #if DEBUG
-        if (effect is ActiveHealthController.GClass3008 durEffect)
+        if (effect is ActiveHealthController.Effect durEffect)
         {
             CH_Plugin.CH_Logger.LogWarning("It's a durEffect, delay: " + durEffect.DelayTime);
         }
@@ -61,7 +61,7 @@ internal sealed class CH_EndHeal_Patch : ModulePatch
         if (__instance._controller.Item is not MedKit && (!CH_Plugin.HealLimbs.Value || __instance._controller.Item is not Medical))
         {
 #if DEBUG
-            CH_Plugin.CH_Logger.LogWarning($"Item was not of MedKitItemClass/MedicalItemClass type, was: {__instance.IHealthEffect.Item.GetType()}");
+            CH_Plugin.CH_Logger.LogWarning($"Item was not of MedKitItemClass/MedicalItemClass type, was: {__instance._controller.Item.GetType()}");
 #endif
             return true;
         }
