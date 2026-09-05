@@ -2,7 +2,6 @@
 using EFT;
 using EFT.HealthSystem;
 using EFT.InventoryLogic;
-using HarmonyLib;
 using SPT.Reflection.Patching;
 using UnityEngine;
 
@@ -73,6 +72,14 @@ internal sealed class CH_EndHeal_Patch : ModulePatch
             return true;
         }
 
+        if (medsItem is Stimulator)
+        {
+#if DEBUG
+            CH_Plugin.CH_Logger.LogWarning("Item was stimulator, skipping...");
+#endif
+            return true;
+        }
+
         if (medsItem.MedKitComponent == null)
         {
 #if DEBUG
@@ -130,7 +137,7 @@ internal sealed class CH_EndHeal_Patch : ModulePatch
                 {
                     var mult = player.Skills.SurgerySpeed.Value / 100f;
                     var animator = __instance._controller.FirearmsAnimator;
-                    
+
                     animator.SetUseTimeMultiplier(1f + mult);
                     if (animator.HasNextLimb())
                     {
