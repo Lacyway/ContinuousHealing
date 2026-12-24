@@ -1,8 +1,9 @@
 ﻿using System.Linq;
 using Comfort.Common;
 using EFT;
-using EFT.Console.Core;
+using EFT.Ballistics;
 using EFT.HealthSystem;
+using SPTushonka.Reflection.Commands;
 
 namespace ContinuousHealing;
 
@@ -16,8 +17,8 @@ public abstract class DebugCommands
             var gameWorld = Singleton<GameWorld>.Instance;
             if (gameWorld.MainPlayer != null)
             {
-                gameWorld.MainPlayer.ActiveHealthController.ApplyDamage(EBodyPart.LeftArm, 20, default);
-                gameWorld.MainPlayer.ActiveHealthController.ApplyDamage(EBodyPart.RightArm, 20, default);
+                gameWorld.MainPlayer.ActiveHealthController.ApplyDamage(EBodyPart.LeftArm, 20, new DamageInfo());
+                gameWorld.MainPlayer.ActiveHealthController.ApplyDamage(EBodyPart.RightArm, 20, new DamageInfo());
             }
         }
     }

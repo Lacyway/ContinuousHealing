@@ -1,17 +1,18 @@
 ﻿using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Logging;
+using BepInEx.Unity.IL2CPP;
 using ContinuousHealing.Patches;
 #if DEBUG
-using EFT.UI;
+using SPTushonka.Reflection.Commands;
 #endif
 
 namespace ContinuousHealing;
 
 [BepInPlugin("com.lacyway.ch", "ContinuousHealing", PluginVersion)]
-internal class CH_Plugin : BaseUnityPlugin
+internal class CH_Plugin : BasePlugin
 {
-    public const string PluginVersion = "1.6.3";
+    public const string PluginVersion = "2.0.0";
 
     public static ConfigEntry<bool> HealLimbs { get; set; }
     public static ConfigEntry<int> HealDelay { get; set; }
@@ -19,9 +20,9 @@ internal class CH_Plugin : BaseUnityPlugin
 
     internal static ManualLogSource CH_Logger;
 
-    protected void Awake()
+    public override void Load()
     {
-        CH_Logger = Logger;
+        CH_Logger = Log;
         CH_Logger.LogInfo($"{nameof(CH_Plugin)} has been loaded.");
 
         HealLimbs = Config.Bind("1. Settings", "Heal Limbs",
@@ -37,7 +38,7 @@ internal class CH_Plugin : BaseUnityPlugin
         new CH_StartHeal_Patch().Enable();
 
 #if DEBUG
-        ConsoleScreen.Processor.RegisterCommandGroup<DebugCommands>();
+        ConsoleCommandRegistry.RegisterCommandGroup<DebugCommands>();
 #endif
     }
 }

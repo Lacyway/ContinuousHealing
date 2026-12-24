@@ -2,7 +2,7 @@
 using EFT;
 using EFT.HealthSystem;
 using EFT.InventoryLogic;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using UnityEngine;
 
 namespace ContinuousHealing.Patches;
@@ -111,7 +111,7 @@ internal sealed class CH_EndHeal_Patch : ModulePatch
                 __instance._controller.FailedToApply = true;
                 var callbackToRun = __instance._onUsedCallback;
                 __instance._onUsedCallback = null;
-                callbackToRun(__instance._controller);
+                callbackToRun.Invoke(__instance._controller);
                 ActiveHealthController._settings.Effects.MedEffect.MedKitStartDelay = originalDelay;
                 return false;
             }
