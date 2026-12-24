@@ -1,6 +1,6 @@
 ﻿using System.Reflection;
 using EFT;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 
 namespace ContinuousHealing.Patches;
 
@@ -13,9 +13,9 @@ internal sealed class CH_StartHeal_Patch : ModulePatch
     }
 
     [PatchPrefix]
-    public static void Prefix(Player ____player)
+    public static void Prefix(Player.MedsController __instance)
     {
-        if (____player.IsYourPlayer)
+        if (__instance._player.IsYourPlayer)
         {
             CH_EndHeal_Patch.CancelRequested = false;
             CH_EndHeal_Patch.Animation = 0;
